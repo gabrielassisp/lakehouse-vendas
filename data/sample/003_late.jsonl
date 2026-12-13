@@ -1,0 +1,2 @@
+{"event_id":"e7","sale_id":"v2","source_version":1,"event_time":"2026-11-01T12:10:00Z","op":"UPSERT","sale_date":"2026-11-01","customer_id":"c2","channel":"Loja","amount":"200.00"}
+{"event_id":"e8","sale_id":"v1","source_version":1,"event_time":"2026-11-01T12:00:00Z","op":"UPSERT","sale_date":"2026-11-01","customer_id":"c1","channel":"Site","amount":"100.00"}

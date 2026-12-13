@@ -1,0 +1,13 @@
+{
+  "source": "BigQuery Sandbox",
+  "project": "SEU_PROJETO_GCP",
+  "table": "portfolio_vendas.raw_events",
+  "location": "US",
+  "transfer": "manual UI export JSON, local unwrap raw_json, notebook upload",
+  "events": 8,
+  "export_sha256": "6508c77b01cf9c704bbc657bdcdf0aa757aa5c3fa44e7edf3ae2c5b0c0529f35",
+  "jsonl_sha256": "82668bf501dbe5802fba85648373f6b350eda053eb755530425bad84d87662e8",
+  "billing_enabled": false,
+  "source_project_redacted": true,
+  "note": "Cópia para divulgação: identificador do projeto e job removidos. Hashes preservados para conferência dos arquivos fictícios."
+}

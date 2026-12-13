@@ -1,0 +1,49 @@
+bundle:
+  name: lakehouse-vendas
+
+variables:
+  catalog:
+    description: Catalogo Unity Catalog existente, por exemplo workspace na Free Edition
+  input_path:
+    description: Caminho /Volumes/CATALOGO/SCHEMA/VOLUME/incoming/*.jsonl
+  prefix:
+    default: vendas_demo
+
+artifacts:
+  wheel:
+    type: whl
+    build: python -m build --wheel
+    path: .
+
+resources:
+  jobs:
+    vendas:
+      name: lakehouse-vendas-${bundle.target}
+      max_concurrent_runs: 1
+      timeout_seconds: 1800
+      tasks:
+        - task_key: processar_vendas
+          environment_key: default
+          max_retries: 1
+          min_retry_interval_millis: 60000
+          python_wheel_task:
+            package_name: lakehouse_vendas
+            entry_point: vendas-cloud
+            parameters:
+              - --catalog
+              - ${var.catalog}
+              - --prefix
+              - ${var.prefix}
+              - --input-path
+              - ${var.input_path}
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: '2'
+            dependencies:
+              - ./dist/*.whl
+
+targets:
+  dev:
+    default: true
+    mode: development

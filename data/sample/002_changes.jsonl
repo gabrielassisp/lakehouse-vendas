@@ -1,0 +1,3 @@
+{"event_id":"e4","sale_id":"v1","source_version":2,"event_time":"2026-11-02T12:00:00Z","op":"UPSERT","sale_date":"2026-11-01","customer_id":"c1","channel":"Site","amount":"120.00"}
+{"event_id":"e5","sale_id":"v2","source_version":2,"event_time":"2026-11-02T12:10:00Z","op":"DELETE"}
+{"event_id":"e6","sale_id":"v4","source_version":1,"event_time":"2026-11-02T12:20:00Z","op":"UPSERT","sale_date":"2026-11-02","customer_id":"c4","channel":"Parceiro","amount":"80.00"}
