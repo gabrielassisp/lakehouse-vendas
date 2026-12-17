@@ -44,6 +44,8 @@ O runner local reproduz os cenários com tabelas Delta. A implementação cloud 
 - Replay mantém o resultado comercial.
 - CI em Python 3.11/3.13 executa testes, build do wheel e demo/replay; não implanta no Databricks.
 
+O notebook [`05_historico_delta.py`](notebooks/05_historico_delta.py) roda um lote por vez no Databricks Free Edition e mostra o `DESCRIBE HISTORY` da Silver e o time travel da venda corrigida.
+
 Veja [decisões](docs/DECISIONS.md), [estudo de caso](docs/CASE_STUDY.md), [evidências](docs/PUBLIC_VALIDATION.md) e [roteiro de demonstração](docs/DEMO.md).
 
 ## Estrutura
