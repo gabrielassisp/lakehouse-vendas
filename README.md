@@ -44,6 +44,10 @@ O runner local reproduz os cenários com tabelas Delta. A implementação cloud 
 - Replay mantém o resultado comercial.
 - CI em Python 3.11/3.13 executa testes, build do wheel e demo/replay; não implanta no Databricks.
 
+Execução no Databricks Free Edition, um lote por vez: a correção entra como `MERGE` (1 inserida, 2 atualizadas), o lote atrasado e o replay viram `MERGE` sem nenhuma alteração, e o time travel mostra a venda v1 antes e depois da correção. A versão 2 (`OPTIMIZE`) é a compactação automática do Databricks, não uma etapa do pipeline.
+
+![DESCRIBE HISTORY e time travel da Silver no Databricks](docs/img/historico-delta.png)
+
 O notebook [`05_historico_delta.py`](notebooks/05_historico_delta.py) roda um lote por vez no Databricks Free Edition e mostra o `DESCRIBE HISTORY` da Silver e o time travel da venda corrigida.
 
 Veja [decisões](docs/DECISIONS.md), [estudo de caso](docs/CASE_STUDY.md), [evidências](docs/PUBLIC_VALIDATION.md) e [roteiro de demonstração](docs/DEMO.md).
